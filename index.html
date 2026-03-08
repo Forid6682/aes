@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Discount Card Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #001f3f 0%, #000b18 100%);
+            --royal-blue: #0056b3;
+            --gold: #d4af37;
+            --gold-soft: rgba(212, 175, 55, 0.2);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Glassmorphism Cards --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- Forms & Buttons --- */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gold);
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: none;
+            background: var(--gold);
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        /* --- Stats Grid --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* --- Dashboard Specifics --- */
+        .referral-link {
+            background: rgba(0,0,0,0.2);
+            padding: 0.8rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px dashed var(--gold-soft);
+        }
+
+        /* --- Mobile Optimization --- */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .glass-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LUXE ELITE</div>
+        <div style="font-size: 0.8rem; border: 1px solid var(--gold); padding: 4px 12px; border-radius: 20px;">PREMIUM</div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>ডিসকাউন্ট কার্ড পোর্টাল</h1>
+            <p style="color: var(--text-dim);">অভিজাত লাইফস্টাইলের জন্য আপনার এক্সক্লুসিভ এক্সেস।</p>
+        </section>
+
+        <section class="glass-card" id="activation">
+            <h3 style="margin-bottom: 1.5rem; color: var(--gold);">কার্ড অ্যাক্টিভেশন</h3>
+            <form id="cardForm">
+                <div class="form-group">
+                    <label>কার্ড নাম্বার</label>
+                    <input type="text" placeholder="XXXX - XXXX - XXXX - XXXX">
+                </div>
+                <div class="form-group">
+                    <label>সিকিউরিটি পিন</label>
+                    <input type="password" placeholder="••••">
+                </div>
+                <button type="submit" class="btn-primary">অ্যাক্টিভেট করুন</button>
+            </form>
+        </section>
+
+        <section class="stats-grid">
+            <div class="glass-card stat-item">
+                <div class="stat-value">১২%</div>
+                <div class="stat-label">গড় সেভিংস</div>
+            </div>
+            <div class="glass-card stat-item">
+                <div class="stat-value">৫০+</div>
+                <div class="stat-label">পার্টনার শপ</div>
+            </div>
+        </section>
+
+        <section class="glass-card" style="margin-top: 1rem;">
+            <h3 style="margin-bottom: 1rem;">রেফারাল ড্যাশবোর্ড</h3>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1rem;">আপনার বন্ধুদের আমন্ত্রণ জানান এবং গোল্ড পয়েন্ট অর্জন করুন।</p>
+            <div class="referral-link">
+                <span>LUXE-REF-2026</span>
+                <span style="color: var(--gold); cursor: pointer;" onclick="copyRef()">COPY</span>
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="display: block; font-size: 0.7rem; color: var(--text-dim);">মোট রিওয়ার্ড</span>
+                    <span style="font-weight: 700; color: var(--gold);">৳ ৫,৪০০</span>
+                </div>
+                <div style="height: 40px; width: 40px; border-radius: 50%; background: var(--gold-soft); display: flex; align-items: center; justify-content: center;">
+                    ✨
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Form Interaction
+        document.getElementById('cardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'প্রসেসিং...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                alert('আপনার কার্ডটি সফলভাবে যাচাই করা হয়েছে।');
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+            }, 1500);
+        });
+
+        // Copy Referral Function
+        function copyRef() {
+            const dummy = document.createElement('input');
+            document.body.appendChild(dummy);
+            dummy.value = 'LUXE-REF-2026';
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            alert('লিঙ্ক কপি হয়েছে!');
+        }
+
+        // Smooth Scroll Effect for glass cards on load
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                const speed = 0.05;
+                const rect = card.getBoundingClientRect();
+                if(rect.top < window.innerHeight) {
+                    card.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
