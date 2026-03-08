@@ -3,114 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Discount Card Portal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Luxe Elite - Exclusive Dashboard</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #001f3f 0%, #000b18 100%);
-            --royal-blue: #0056b3;
+            --bg-dark: #000b18;
+            --royal-blue: #001f3f;
             --gold: #d4af37;
-            --gold-soft: rgba(212, 175, 55, 0.2);
-            --glass: rgba(255, 255, 255, 0.05);
+            --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f7ef8a 100%);
+            --glass: rgba(255, 255, 255, 0.03);
             --glass-border: rgba(255, 255, 255, 0.1);
             --text-main: #ffffff;
             --text-dim: #b0b0b0;
+            --sidebar-width: 280px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Noto Sans Bengali', sans-serif; }
 
         body {
-            background: var(--bg-gradient);
+            background: radial-gradient(circle at top right, #002d5a, var(--bg-dark));
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
-            line-height: 1.6;
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        /* --- Animations --- */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- Header --- */
+        /* --- Header & Navigation --- */
         header {
-            padding: 1.5rem;
+            padding: 1.2rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(20px);
             position: sticky;
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid var(--glass-border);
         }
 
-        .logo {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--gold);
-            letter-spacing: 1px;
+        .hamburger {
+            cursor: pointer;
+            z-index: 2001;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: calc(var(--sidebar-width) * -1);
+            width: var(--sidebar-width);
+            height: 100%;
+            background: rgba(0, 11, 24, 0.98);
+            backdrop-filter: blur(25px);
+            z-index: 2000;
+            transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 100px 2rem;
+            border-right: 1px solid var(--glass-border);
+        }
+
+        .sidebar.active { left: 0; }
+
+        .nav-links { list-style: none; }
+        .nav-links li { margin-bottom: 2rem; }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); transform: translateX(10px); }
 
         /* --- Layout Container --- */
         .container {
-            max-width: 1100px;
+            max-width: 600px;
             margin: 0 auto;
-            padding: 1rem;
-        }
-
-        /* --- Hero Section --- */
-        .hero {
-            text-align: center;
-            padding: 4rem 1rem;
+            padding: 1.5rem;
             animation: fadeIn 0.8s ease-out;
         }
 
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, #fff, var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- Glassmorphism Cards --- */
+        /* --- Profile & Hero --- */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 2.5rem;
+            padding-top: 1rem;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- Glass Cards --- */
         .glass-card {
             background: var(--glass);
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border: 1px solid var(--glass-border);
             border-radius: 24px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            transition: 0.3s;
         }
 
-        .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 40px 0 rgba(212, 175, 55, 0.1);
-        }
+        .glass-card:hover { border-color: rgba(212, 175, 55, 0.3); }
 
-        /* --- Forms & Buttons --- */
-        .form-group {
+        /* --- Stats Grid --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
             margin-bottom: 1.5rem;
         }
 
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--gold);
+        .stat-card { text-align: center; padding: 1.5rem; }
+        .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+        .stat-label { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; }
+
+        /* --- QR Scanner Box --- */
+        #qr-reader {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--gold) !important;
+            background: #000 !important;
         }
+
+        /* --- Map Container --- */
+        .map-wrapper {
+            width: 100%;
+            height: 220px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            margin-top: 1rem;
+        }
+
+        /* --- Form & Buttons --- */
+        .btn-premium {
+            width: 100%;
+            padding: 1.1rem;
+            border-radius: 14px;
+            border: none;
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-premium:hover { transform: translateY(-3px); filter: brightness(1.1); }
 
         input {
             width: 100%;
@@ -119,173 +196,140 @@
             border: 1px solid var(--glass-border);
             background: rgba(255, 255, 255, 0.05);
             color: white;
+            margin: 10px 0 20px 0;
             outline: none;
-            transition: 0.3s;
         }
 
-        input:focus {
-            border-color: var(--gold);
-            background: rgba(255, 255, 255, 0.1);
+        input:focus { border-color: var(--gold); background: rgba(255, 255, 255, 0.08); }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); display: none; z-index: 1999;
         }
 
-        .btn-primary {
-            width: 100%;
-            padding: 1rem;
-            border-radius: 12px;
-            border: none;
-            background: var(--gold);
-            color: #000;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.02);
-            filter: brightness(1.1);
-        }
-
-        /* --- Stats Grid --- */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold);
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
-
-        /* --- Dashboard Specifics --- */
-        .referral-link {
-            background: rgba(0,0,0,0.2);
-            padding: 0.8rem;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: monospace;
-            font-size: 0.9rem;
-            border: 1px dashed var(--gold-soft);
-        }
-
-        /* --- Mobile Optimization --- */
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 1.8rem; }
-            .glass-card { padding: 1.5rem; }
-        }
     </style>
 </head>
 <body>
 
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <nav class="sidebar" id="sidebar">
+        <ul class="nav-links">
+            <li><a href="#">🏠 ড্যাশবোর্ড</a></li>
+            <li><a href="#">💳 মাই ডিসকাউন্ট কার্ড</a></li>
+            <li><a href="#">📍 শপ লোকেশন</a></li>
+            <li><a href="#">📊 ট্রানজাকশন হিস্ট্রি</a></li>
+            <li><a href="#">⚙️ প্রোফাইল সেটিংস</a></li>
+            <li><a href="#" style="color: #ff4d4d; margin-top: 3rem;">🚪 লগআউট</a></li>
+        </ul>
+    </nav>
+
     <header>
-        <div class="logo">LUXE ELITE</div>
-        <div style="font-size: 0.8rem; border: 1px solid var(--gold); padding: 4px 12px; border-radius: 20px;">PREMIUM</div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+        <div style="font-weight: 700; letter-spacing: 2px; color: var(--gold); font-size: 1.2rem;">LUXE ELITE</div>
+        <div class="avatar" style="width: 35px; height: 35px; font-size: 0.8rem;">D</div>
     </header>
 
     <div class="container">
-        <section class="hero">
-            <h1>ডিসকাউন্ট কার্ড পোর্টাল</h1>
-            <p style="color: var(--text-dim);">অভিজাত লাইফস্টাইলের জন্য আপনার এক্সক্লুসিভ এক্সেস।</p>
+        <div class="profile-header">
+            <div class="avatar">D</div>
+            <div>
+                <h2 style="font-size: 1.4rem;">হ্যালো, প্রিমিয়াম গ্রাহক</h2>
+                <p style="font-size: 0.85rem; color: var(--gold);">সিলভার মেম্বারশিপ এক্টিভ</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="glass-card stat-card">
+                <div class="stat-value">৳ ৫,৪২০</div>
+                <div class="stat-label">মোট সেভিংস</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-value">৮৫০</div>
+                <div class="stat-label">রিওয়ার্ড পয়েন্ট</div>
+            </div>
+        </div>
+
+        <section class="glass-card">
+            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                📸 স্ক্যান করে ডিসকাউন্ট নিন
+            </h3>
+            <div id="qr-reader"></div>
+            <p style="text-align: center; font-size: 0.8rem; color: var(--text-dim); margin-top: 12px;">
+                শপের কিউআর কোডটি ক্যামেরার সামনে ধরুন
+            </p>
         </section>
 
-        <section class="glass-card" id="activation">
-            <h3 style="margin-bottom: 1.5rem; color: var(--gold);">কার্ড অ্যাক্টিভেশন</h3>
-            <form id="cardForm">
-                <div class="form-group">
-                    <label>কার্ড নাম্বার</label>
-                    <input type="text" placeholder="XXXX - XXXX - XXXX - XXXX">
-                </div>
-                <div class="form-group">
-                    <label>সিকিউরিটি পিন</label>
-                    <input type="password" placeholder="••••">
-                </div>
-                <button type="submit" class="btn-primary">অ্যাক্টিভেট করুন</button>
-            </form>
-        </section>
-
-        <section class="stats-grid">
-            <div class="glass-card stat-item">
-                <div class="stat-value">১২%</div>
-                <div class="stat-label">গড় সেভিংস</div>
-            </div>
-            <div class="glass-card stat-item">
-                <div class="stat-value">৫০+</div>
-                <div class="stat-label">পার্টনার শপ</div>
+        <section class="glass-card">
+            <h3 style="margin-bottom: 0.5rem;">📍 নিকটস্থ পার্টনার শপ</h3>
+            <p style="font-size: 0.85rem; color: var(--text-dim);">আপনার বর্তমান লোকেশনের আশেপাশের অফারগুলো দেখুন</p>
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1d14607.60223554441!2d90.3725619!3d23.7509466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b08702113d%3A0x38ce60538779e006!2sDhanmondi%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
             </div>
         </section>
 
-        <section class="glass-card" style="margin-top: 1rem;">
-            <h3 style="margin-bottom: 1rem;">রেফারাল ড্যাশবোর্ড</h3>
-            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1rem;">আপনার বন্ধুদের আমন্ত্রণ জানান এবং গোল্ড পয়েন্ট অর্জন করুন।</p>
-            <div class="referral-link">
-                <span>LUXE-REF-2026</span>
-                <span style="color: var(--gold); cursor: pointer;" onclick="copyRef()">COPY</span>
-            </div>
+        <section class="glass-card">
+            <h3 style="color: var(--gold); margin-bottom: 1rem;">নতুন কার্ড অ্যাক্টিভেট করুন</h3>
+            <label style="font-size: 0.85rem;">কার্ডের ১৬ ডিজিট নাম্বার</label>
+            <input type="text" placeholder="XXXX - XXXX - XXXX - XXXX">
             
-            <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
-                <div>
-                    <span style="display: block; font-size: 0.7rem; color: var(--text-dim);">মোট রিওয়ার্ড</span>
-                    <span style="font-weight: 700; color: var(--gold);">৳ ৫,৪০০</span>
-                </div>
-                <div style="height: 40px; width: 40px; border-radius: 50%; background: var(--gold-soft); display: flex; align-items: center; justify-content: center;">
-                    ✨
-                </div>
+            <label style="font-size: 0.85rem;">সিক্রেট পিন</label>
+            <input type="password" placeholder="••••">
+            
+            <button class="btn-premium">কার্ড ভেরিফাই করুন</button>
+        </section>
+
+        <section class="glass-card" style="margin-bottom: 3rem;">
+            <h3 style="margin-bottom: 1rem;">🎁 রেফার করে আয় করুন</h3>
+            <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 12px; border: 1px dashed var(--gold); display: flex; justify-content: space-between; align-items: center;">
+                <code style="color: var(--gold); font-weight: bold;">LUXE-PRO-2026</code>
+                <span style="cursor: pointer; font-size: 0.8rem; background: var(--gold); color: black; padding: 5px 10px; border-radius: 6px; font-weight: bold;" onclick="alert('রেফারাল কোড কপি হয়েছে!')">COPY</span>
             </div>
         </section>
     </div>
 
     <script>
-        // Form Interaction
-        document.getElementById('cardForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = this.querySelector('button');
-            const originalText = btn.innerText;
-            
-            btn.innerText = 'প্রসেসিং...';
-            btn.style.opacity = '0.7';
-            
-            setTimeout(() => {
-                alert('আপনার কার্ডটি সফলভাবে যাচাই করা হয়েছে।');
-                btn.innerText = originalText;
-                btn.style.opacity = '1';
-            }, 1500);
-        });
-
-        // Copy Referral Function
-        function copyRef() {
-            const dummy = document.createElement('input');
-            document.body.appendChild(dummy);
-            dummy.value = 'LUXE-REF-2026';
-            dummy.select();
-            document.execCommand('copy');
-            document.body.removeChild(dummy);
-            alert('লিঙ্ক কপি হয়েছে!');
+        // Hamburger Menu Toggle
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('active');
+            overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
         }
 
-        // Smooth Scroll Effect for glass cards on load
-        window.addEventListener('scroll', () => {
-            const cards = document.querySelectorAll('.glass-card');
-            cards.forEach(card => {
-                const speed = 0.05;
-                const rect = card.getBoundingClientRect();
-                if(rect.top < window.innerHeight) {
-                    card.style.opacity = '1';
-                }
+        // QR Scanner Logic
+        function onScanSuccess(decodedText, decodedResult) {
+            // স্ক্যান সফল হলে এখানে আপনার অ্যাকশন লিখুন
+            alert(`ডিসকাউন্ট কোড পাওয়া গেছে: ${decodedText}`);
+            // আপনি চাইলে এখানে রিডাইরেক্ট বা অন্য ফাংশন কল করতে পারেন
+        }
+
+        function onScanFailure(error) {
+            // স্ক্যান চলাকালীন সাধারণ এরর হ্যান্ডেল করার জন্য (ঐচ্ছিক)
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner(
+            "qr-reader", 
+            { fps: 10, qrbox: {width: 250, height: 250} },
+            /* verbose= */ false
+        );
+        html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+
+        // Smooth Hover Effect for Stats
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                let x = e.offsetX;
+                let y = e.offsetY;
+                card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(212,175,55,0.1), transparent)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'var(--glass)';
             });
         });
     </script>
 </body>
-</html>
+    </html>
